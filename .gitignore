@@ -1,0 +1,49 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Testing and tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment secrets and local overrides
+.env
+.env.*
+*.local
+*.pem
+*.key
+
+# Temporary and OS files
+*.tmp
+*.bak
+*.swp
+*.log
+.DS_Store
+Thumbs.db
+
+# Datasets (do not commit raw or processed data directly, except holdout_features.csv)
+data/*.csv
+data/raw/*.csv
+!data/raw/holdout_features.csv
+data/processed/
+
+# DVC local cache and temp files
+.dvc/cache/
+.dvc/tmp/
+
+# MLflow local artifact directories (mlflow.db is tracked separately in later phases)
+mlruns/
+mlartifacts/

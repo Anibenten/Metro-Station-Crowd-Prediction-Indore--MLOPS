@@ -1,0 +1,65 @@
+project:
+  name: metro-station-crowd-indore
+  problem_id: MP042
+  group_id: G198
+  target_column: entries_per_hour
+  metric: mae
+
+data:
+  train_path: data/raw/train.csv
+  later_path: data/raw/later.csv
+  holdout_path: data/raw/holdout_features.csv
+  raw_dir: data/raw
+  processed_dir: data/processed
+  cleaned_train_path: data/processed/train_cleaned.csv
+
+cleaning:
+  stuck_sensor:
+    column: ticket_price_rs
+    stuck_value: 15
+    start_date: "2026-02-28"
+    end_date: "2026-03-21"
+  sentinel:
+    column: feeder_buses
+    value: -1
+  leakage_columns:
+    - gate_count_end_of_hour
+  identifier_columns:
+    - record_id
+    - date
+
+model:
+  features:
+    - hour
+    - nearby_offices
+    - temp_c
+    - rain_mm
+    - feeder_buses
+    - ticket_price_rs
+    - day_type
+    - line
+  numerical_features:
+    - hour
+    - nearby_offices
+    - temp_c
+    - rain_mm
+    - feeder_buses
+    - ticket_price_rs
+  categorical_features:
+    - day_type
+    - line
+  target: entries_per_hour
+  train_val_split_ratio: 0.8
+  random_state: 42
+
+outputs:
+  models_dir: models
+  model_path: models/model.joblib
+  predictions_dir: predictions
+  reports_dir: reports
+  cleaning_report_path: reports/data_cleaning_report.md
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: MP042_Metro_Crowd_Prediction
+  registered_model_name: MP042_Metro_Crowd_Model
