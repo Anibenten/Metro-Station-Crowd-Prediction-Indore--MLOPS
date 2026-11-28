@@ -4,7 +4,7 @@
 **Problem ID:** MP042  
 **Group ID:** G198  
 **Audit Script:** `python -m metro_crowd.run_audit --params params.yaml`  
-**Audit Module:** [src/metro_crowd/data_audit.py](file:///c:/Users/annik/Downloads/G198_MP042/src/metro_crowd/data_audit.py)
+**Audit Module:** [src/metro_crowd/data_audit.py]([src/metro_crowd/data_audit.py](../src/metro_crowd/data_audit.py))
 
 ---
 
